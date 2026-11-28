@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 To rank candidates, import and call:
 
-- either the `compute_ranks()` function, with [given signature](schulze.py#L90).
+- either the `compute_ranks()` function, with [given signature](schulze.py#L126).
 
 ```python
 from schulze import compute_ranks
@@ -28,12 +28,51 @@ from schulze import compute_ranks
 schulze_ranking = compute_ranks(candidate_names, weighted_ranking_orders)
 ```
 
-- or the `compute_schulze_ranking()` function, with [given signature](schulze.py#L106).
+- or the `compute_schulze_ranking()` function, with [given signature](schulze.py#L146).
 
 ```python
 from schulze import compute_schulze_ranking
 
 schulze_ranking = compute_schulze_ranking(candidate_names, ballots)
+```
+
+### Example
+
+```python
+from schulze import compute_schulze_ranking
+
+candidate_names = ["Alice", "Bob", "Carol"]
+
+# Each ballot is a ranking expressed as a list of lists.
+# [["Alice", "Bob"], ["Carol"]] means Alice = Bob > Carol.
+ballots = [
+    [["Alice"], ["Bob"], ["Carol"]],
+    [["Alice"], ["Bob"], ["Carol"]],
+    [["Bob"], ["Carol"], ["Alice"]],
+    [["Carol"], ["Alice"], ["Bob"]],
+]
+
+ranking = compute_schulze_ranking(candidate_names, ballots)
+print(ranking)
+# [["Alice"], ["Bob"], ["Carol"]]
+```
+
+### Weighted example
+
+```python
+from schulze import compute_ranks
+
+candidate_names = ["A", "B", "C"]
+
+# 5 voters prefer A > B > C, 3 voters prefer C > B > A.
+weighted_ranking_orders = [
+    ([["A"], ["B"], ["C"]], 5),
+    ([["C"], ["B"], ["A"]], 3),
+]
+
+ranking = compute_ranks(candidate_names, weighted_ranking_orders)
+print(ranking)
+# [["A"], ["B"], ["C"]]
 ```
 
 <!-- Definitions -->

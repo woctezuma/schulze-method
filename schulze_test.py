@@ -1,11 +1,9 @@
 """Tests for the schulze module."""
 
-# Original author
-__author__ = "Michael G. Parker"
-__contact__ = "http://omgitsmgp.com/"
-# Fork creator
-__author__ = "Woctezuma"
-__contact__ = "https://github.com/woctezuma/"
+__authors__ = [
+    "Michael G. Parker (http://omgitsmgp.com/)",
+    "Woctezuma (https://github.com/woctezuma/)",
+]
 
 import unittest
 from collections import defaultdict
@@ -136,6 +134,41 @@ class SchulzeTest(unittest.TestCase):
 
         expected_best = schulze._rank_p(candidate_names, p)
         self.assertSequenceEqual(expected_best, best)
+
+    def test_single_candidate(self):
+        candidate_names = ["a"]
+        weighted_ranks = [([["a"]], 5)]
+        best = schulze.compute_ranks(candidate_names, weighted_ranks)
+        self.assertSequenceEqual([["a"]], best)
+
+    def test_empty_ballots(self):
+        candidate_names = ["a", "b", "c"]
+        best = schulze.compute_ranks(candidate_names, [])
+        self.assertSequenceEqual([["a", "b", "c"]], best)
+
+    def test_duplicate_candidates_raises(self):
+        candidate_names = ["a", "b", "a"]
+        weighted_ranks = [([["a"], ["b"]], 1)]
+        with self.assertRaises(ValueError):
+            schulze.compute_ranks(candidate_names, weighted_ranks)
+
+    def test_unknown_candidate_in_ballot_raises(self):
+        candidate_names = ["a", "b"]
+        weighted_ranks = [([["a"], ["x"]], 1)]
+        with self.assertRaises(ValueError):
+            schulze.compute_ranks(candidate_names, weighted_ranks)
+
+    def test_negative_weight_raises(self):
+        candidate_names = ["a", "b"]
+        weighted_ranks = [([["a"], ["b"]], -1)]
+        with self.assertRaises(ValueError):
+            schulze.compute_ranks(candidate_names, weighted_ranks)
+
+    def test_zero_weight(self):
+        candidate_names = ["a", "b"]
+        weighted_ranks = [([["a"], ["b"]], 0), ([["b"], ["a"]], 1)]
+        best = schulze.compute_ranks(candidate_names, weighted_ranks)
+        self.assertSequenceEqual([["b"], ["a"]], best)
 
 
 if __name__ == "__main__":

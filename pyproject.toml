@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schulze-method"
+version = "1.0.0"
+description = "Python implementation of the Schulze method for ranking candidates"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Michael G. Parker", email = "omgitsmgp@gmail.com" },
+    { name = "Woctezuma", url = "https://github.com/woctezuma/" },
+]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/woctezuma/schulze-method"
+Repository = "https://github.com/woctezuma/schulze-method"
+
+[tool.setuptools]
+py-modules = ["schulze"]
