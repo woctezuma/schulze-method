@@ -7,7 +7,7 @@ on:
   push:
     branches: [ "master", "my-fork" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "my-fork" ]
 
 permissions:
   contents: read
