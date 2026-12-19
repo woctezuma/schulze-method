@@ -119,20 +119,39 @@ class SchulzeTest(unittest.TestCase):
         self.assertSequenceEqual(expected_best, best)
 
     def test_compute_schulze_ranking(self):
-        # Copied from test_rank_p_wikipedia()
-
-        d = self._compute_d_wikipedia()
-        candidate_names = "abcde"
-        p = schulze._compute_p(d, candidate_names)
-
-        ballots = []
-        for ballot, weight in p.items():
-            new_ballots = [ballot for _ in range(weight)]
-            ballots.extend(new_ballots)
+        candidate_names = ["Alice", "Bob", "Carol"]
+        ballots = [
+            [["Alice"], ["Bob"], ["Carol"]],
+            [["Alice"], ["Bob"], ["Carol"]],
+            [["Bob"], ["Carol"], ["Alice"]],
+            [["Carol"], ["Alice"], ["Bob"]],
+        ]
 
         best = schulze.compute_schulze_ranking(candidate_names, ballots)
 
-        expected_best = schulze._rank_p(candidate_names, p)
+        expected_best = [["Alice"], ["Bob"], ["Carol"]]
+        self.assertSequenceEqual(expected_best, best)
+
+    def test_compute_schulze_ranking_with_partial_ballots(self):
+        candidate_names = ["Alice", "Bob", "Carol"]
+        ballots = [
+            [["Alice"], ["Bob"], ["Carol"]],
+            [["Alice"], ["Bob"]],
+            [["Bob"], ["Carol"], ["Alice"]],
+        ]
+
+        best = schulze.compute_schulze_ranking(candidate_names, ballots)
+
+        expected_best = [["Alice"], ["Bob"], ["Carol"]]
+        self.assertSequenceEqual(expected_best, best)
+
+    def test_compute_schulze_ranking_with_ties(self):
+        candidate_names = ["Alice", "Bob", "Carol"]
+        ballots = [[["Alice", "Bob"], ["Carol"]]]
+
+        best = schulze.compute_schulze_ranking(candidate_names, ballots)
+
+        expected_best = [["Alice", "Bob"], ["Carol"]]
         self.assertSequenceEqual(expected_best, best)
 
     def test_single_candidate(self):
@@ -151,6 +170,18 @@ class SchulzeTest(unittest.TestCase):
         weighted_ranks = [([["a"], ["b"]], 1)]
         with self.assertRaises(ValueError):
             schulze.compute_ranks(candidate_names, weighted_ranks)
+
+    def test_duplicate_candidate_in_ballot_raises(self):
+        candidate_names = ["a", "b"]
+        for ranks in (
+            [["a", "a"], ["b"]],
+            [["a"], ["a", "b"]],
+        ):
+            with (
+                self.subTest(ranks=ranks),
+                self.assertRaisesRegex(ValueError, "duplicate candidate"),
+            ):
+                schulze.compute_ranks(candidate_names, [(ranks, 1)])
 
     def test_unknown_candidate_in_ballot_raises(self):
         candidate_names = ["a", "b"]

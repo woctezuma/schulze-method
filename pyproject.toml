@@ -10,7 +10,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 authors = [
     { name = "Michael G. Parker", email = "omgitsmgp@gmail.com" },
-    { name = "Woctezuma", url = "https://github.com/woctezuma/" },
+    { name = "Woctezuma" },
 ]
 requires-python = ">=3.10"
 classifiers = [
