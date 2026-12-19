@@ -116,11 +116,16 @@ def _validate_inputs(
         if weight < 0:
             msg = f"weight must be non-negative, got {weight}"
             raise ValueError(msg)
+        ballot_candidates: set[str] = set()
         for rank in ranks:
             for name in rank:
                 if name not in candidate_set:
                     msg = f"ballot references unknown candidate: {name!r}"
                     raise ValueError(msg)
+                if name in ballot_candidates:
+                    msg = f"ballot contains duplicate candidate: {name!r}"
+                    raise ValueError(msg)
+                ballot_candidates.add(name)
 
 
 def compute_ranks(
